@@ -1,0 +1,55 @@
+{
+  "app": {
+    "name": "Course Assistant",
+    "version": "0.1.0"
+  },
+  "device": {
+    "adb": "",
+    "scrcpy": "",
+    "serial": "",
+    "keep_screenshots": false,
+    "screenshot_dir": ""
+  },
+  "ime": {
+    "input": "com.android.adbkeyboard/.AdbIME",
+    "fallback_restore": "com.sohu.inputmethod.sogou.xiaomi/.SogouIME"
+  },
+  "timing": {
+    "dump_retry": 4,
+    "tap_delay_ms": 500,
+    "after_answer_ms": 900,
+    "submit_poll_s": 3,
+    "submit_wait_min": 30
+  },
+  "model": {
+    "base_url": "https://api.deepseek.com/v1",
+    "model": "deepseek-flash",
+    "timeout_s": 60,
+    "max_retries": 2,
+    "max_tokens": 900,
+    "temperature": 0.2,
+    "max_calls_per_task": 200,
+    "balance_url": "",
+    "currency": "CNY",
+    "pricing": {
+      "input_per_m": 0,
+      "output_per_m": 0
+    }
+  },
+  "mirror": {
+    "max_size": 0,
+    "max_fps": 30,
+    "bit_rate": "12M",
+    "audio": true,
+    "fill": true
+  },
+  "ui": {
+    "theme": "dark"
+  },
+  "guard": {
+    "max_questions": 60
+  },
+  "data": {
+    "dir": ""
+  }
+}

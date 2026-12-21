@@ -1,0 +1,118 @@
+{
+  "app": {
+    "name": "知到（智慧树）",
+    "package": "com.able.wisdomtree"
+  },
+  "anchors": {
+    "home_hint": "我的课程",
+    "qa_entry": "问答",
+    "tab_hot": "热门",
+    "tab_latest": "最新",
+    "my_entry": "我参与的",
+    "tab_my_answers": "我的回答",
+    "tab_my_questions": "我的提问",
+    "answer_button": "我来回答",
+    "answer_buttons": ["我来回答", "写回答", "去回答", "我要回答", "参与回答", "回答"],
+    "editor_class": "EditText",
+    "blocked_text": "下次再说",
+    "guide_text": "欢迎来到问答版块",
+    "no_more": "没有更多了",
+    "list_exclude": [
+      "热门", "最新", "精华", "话题讨论", "我参与的", "我的回答", "我的提问",
+      "问答", "搜索", "发布", "回答", "浏览", "点赞", "评论", "分享",
+      "已关注", "关注", "展开", "收起", "没有更多了", "加载中", "写回答",
+      "课程问答", "全部", "筛选"
+    ],
+    "list_exclude_contains": [
+      "课程问答小助手", "智慧树官方", "点击查看详细内容", "平台课程学习",
+      "置顶", "官方服务"
+    ]
+  },
+  "points": {
+    "pencil": [0.896, 0.834],
+    "editor": [0.5, 0.739],
+    "publish": [0.884, 0.954],
+    "answer_button": [0.533, 0.951],
+    "dismiss_popup": [0.329, 0.674],
+    "my_entry": [0.812, 0.074],
+    "tab_my_answers": [0.155, 0.127],
+    "tab_my_questions": [0.615, 0.127],
+    "tab_hot": [0.121, 0.127],
+    "tab_latest": [0.371, 0.127],
+    "study_tab": [0.132, 0.948],
+    "helper_close": [0.936, 0.489]
+  },
+  "popups": [
+    {
+      "match": "欢迎来到问答版块",
+      "action": "point",
+      "target": "dismiss_popup",
+      "note": "首次进入问答区的引导层，白字透明按钮只能按坐标"
+    },
+    {
+      "match": "下次再说",
+      "action": "text_or_point",
+      "text": "下次再说",
+      "target": "dismiss_popup",
+      "note": "内容被平台拦截的提示"
+    },
+    {
+      "match": "已绑定，不再提示",
+      "action": "text",
+      "text": "已绑定，不再提示",
+      "note": "进课程时的公众号二维码提醒"
+    },
+    {
+      "match": "每日6点更新",
+      "action": "point",
+      "target": "helper_close",
+      "note": "学习助手浮层，点右上角关闭"
+    }
+  ],
+  "list": {
+    "min_title_len": 8,
+    "max_title_len": 100,
+    "max_titles": 24,
+    "scroll_rounds": 4
+  },
+  "timing": {
+    "open_editor_ms": 2600,
+    "after_type_ms": 1500,
+    "after_tap_ms": 2400,
+    "after_publish_ms": 4800,
+    "after_back_ms": 1800,
+    "page_poll_s": 1.5,
+    "page_wait_min": 10,
+    "min_delay_s": 8,
+    "max_delay_s": 15,
+    "submit_auto_wait_min": 3
+  },
+  "verify": {
+    "max_scroll": 12,
+    "match_chars": 12
+  },
+  "quiz": {
+    "submit": ["提交作业", "交卷", "提交试卷", "立即交卷", "交卷并提交", "提交答案"],
+    "submit_confirm": ["确认提交", "确定提交", "确认交卷", "确定交卷", "确定", "确认"],
+    "unsafe_words": ["未作答", "未完成", "有未答", "放弃考试", "继续答题"],
+    "next": ["下一题"],
+    "prev": ["上一题"],
+    "card": ["题卡"],
+    "edit_class": ["EditText"],
+    "judge_true": ["对", "正确", "是", "√", "真"],
+    "judge_false": ["错", "错误", "否", "×", "假"],
+    "exam_words": ["考试", "剩余时间", "倒计时", "交卷"],
+    "mastery_words": ["掌握度"],
+    "homework_words": ["作业", "单元测试"],
+    "submitted_words": ["提交成功", "交卷成功", "已交卷", "待批阅", "已批阅", "成绩"],
+    "option_min_h": 40,
+    "option_max_len": 200
+  },
+  "sensitive_words": [
+    "定义是什么", "需要多久", "谈谈你对", "的内容", "生殖器",
+    "代考", "代做", "代写", "加微信", "加QQ", "刷单", "兼职", "返利",
+    "赌博", "博彩", "贷款", "裸聊", "色情", "约炮", "一夜情",
+    "政治", "颠覆", "暴恐", "枪支", "毒品", "自杀", "自残"
+  ],
+  "notes": "points 均为相对 1220x2712 的比例坐标；能按文本定位的优先按文本，坐标只作兜底。敏感词命中时该条不发布，需人工改写。"
+}

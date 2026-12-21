@@ -1,0 +1,28 @@
+# 运行数据：API 密钥、数据库、截图、日志
+data/
+
+# 打包产物与本地发布目录
+00/
+dist/
+build/
+*.spec
+crash.log
+
+# 内置二进制依赖，按 README 自行下载
+vendor/
+
+# 与本项目无关的大体积素材备份
+原配音备份/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+.DS_Store

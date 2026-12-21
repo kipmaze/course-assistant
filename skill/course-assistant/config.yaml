@@ -1,0 +1,4 @@
+name: course-assistant
+version: 1.0.0
+description: 课程助手答题引擎协议
+entry: SKILL.md
