@@ -25,6 +25,7 @@ from ..vision.screen import Screen
 from .context import Context
 from .errors import TaskStopped
 from .generic_quiz import GenericQuizRunner
+from .judge import find_judge_option, resolve_truth
 from .ui_locate import locate_submit_button
 
 SCENARIO_LABEL = {"mastery": "掌握度", "homework": "作业", "exam": "考试", "unknown": "未知场景"}
@@ -829,7 +830,9 @@ class ZhidaoQuizRunner:
         wrong = None
         if qtype == "judge":
             correct = self._answer_text(data)
-            want_true = any(word in correct for word in _TRUE_WORDS)
+            want_true = resolve_truth(correct, _TRUE_WORDS, _FALSE_WORDS)
+            if want_true is None:
+                return None
             wrong = "错误" if want_true else "正确"
         else:
             options = [str(option).strip() for option in (data.get("options") or [])
@@ -993,31 +996,14 @@ class ZhidaoQuizRunner:
         return tapped > 0
 
     def _tap_judge(self, nodes: list[UiNode], answer: str) -> bool:
-        answer = (answer or "").strip()
-        want_true = any(word in answer for word in _TRUE_WORDS)
-        want_false = any(word in answer for word in _FALSE_WORDS)
-        if want_true == want_false:
+        want_true = resolve_truth(answer, _TRUE_WORDS, _FALSE_WORDS)
+        if want_true is None:
             self._log(f"判断题答案不明确：{answer}")
             return False
-        words = ("对", "正确", "是", "√", "真") if want_true else ("错", "错误", "否", "×", "假")
-        best: UiNode | None = None
-        for node in nodes:
-            text = self._node_text(node)
-            if not text or node.h < 40:
-                continue
-            core = self._norm(text)
-            if core in words:
-                best = node
-                break
-        if best is None:
-            for node in nodes:
-                text = self._node_text(node)
-                if not text or node.h < 40:
-                    continue
-                core = self._norm(text)
-                if any(core.startswith(word) and len(core) <= 6 for word in words):
-                    best = node
-                    break
+        best = find_judge_option(
+            nodes, want_true, _TRUE_WORDS, _FALSE_WORDS,
+            get_text=self._node_text, min_h=40,
+        )
         if best is None:
             self._log("屏幕上找不到判断题选项")
             return False

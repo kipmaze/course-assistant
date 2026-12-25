@@ -21,6 +21,7 @@ from ..device.ui import UiNode, find, find_any, text_blob
 from ..vision.screen import Screen
 from .context import Context
 from .errors import TaskStopped
+from .judge import find_judge_option, resolve_truth
 from .ui_locate import locate_submit_button
 
 
@@ -458,24 +459,21 @@ class ChaoxingRunner:
         return None
 
     def _tap_judge(self, nodes: list[UiNode], answer: str) -> bool:
-        answer = answer.strip()
-        candidates: list[str] = []
-        if any(w in answer for w in self.judge.get("true_words", ["正确"])):
-            candidates = self.judge.get("true_words", ["正确", "对", "是", "√"])
-        elif any(w in answer for w in self.judge.get("false_words", ["错误"])):
-            candidates = self.judge.get("false_words", ["错误", "错", "否", "×"])
-        for word in candidates:
-            hit = find(nodes, word, exact=True)
-            if hit and len(hit.text.strip()) <= 4:
-                self._adb.tap(hit.cx, hit.cy)
-                time.sleep(int(self.ctx.cfg.get("timing.after_answer_ms", 900)) / 1000)
-                return True
-        for word in candidates:
-            hit = find(nodes, word)
-            if hit and hit.h > 30:
-                self._adb.tap(hit.cx, hit.cy)
-                time.sleep(int(self.ctx.cfg.get("timing.after_answer_ms", 900)) / 1000)
-                return True
+        true_words = tuple(self.judge.get("true_words", ["正确", "对", "是", "√"]))
+        false_words = tuple(self.judge.get("false_words", ["错误", "错", "否", "×"]))
+        want_true = resolve_truth(answer, true_words, false_words)
+        if want_true is None:
+            self._log(f"判断题答案不明确：{answer}")
+            return False
+        hit = find_judge_option(
+            nodes, want_true, true_words, false_words,
+            get_text=lambda node: (node.text or "").strip() or (node.desc or "").strip(),
+            min_h=30,
+        )
+        if hit:
+            self._adb.tap(hit.cx, hit.cy)
+            time.sleep(int(self.ctx.cfg.get("timing.after_answer_ms", 900)) / 1000)
+            return True
         self._log("找不到判断题选项")
         return False
 
