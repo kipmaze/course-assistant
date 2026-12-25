@@ -14,6 +14,9 @@ vendor/
 # 与本项目无关的大体积素材备份
 原配音备份/
 
+# 宣传片（作为 Release 资产发布，不进仓库）
+课程助手宣传片.mp4
+
 # Python
 __pycache__/
 *.py[cod]
