@@ -12,7 +12,7 @@ from typing import Any
 from ..ai.pricing import enforce_model
 
 DEFAULTS: dict[str, Any] = {
-    "app": {"name": "Course Assistant", "version": "0.1.0"},
+    "app": {"name": "Course Assistant", "version": "0.1.1"},
     "device": {
         "adb": "",
         "scrcpy": "",

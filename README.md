@@ -6,7 +6,7 @@
 
 ## 宣传片
 
-[观看宣传片（77 秒，1080p）](https://github.com/kipmaze/course-assistant/releases/download/v0.1.0/course-assistant-promo.mp4)
+[观看宣传片（77 秒，1080p）](https://github.com/kipmaze/course-assistant/releases/download/v0.1.1/course-assistant-promo.mp4)
 
 ## 功能
 
