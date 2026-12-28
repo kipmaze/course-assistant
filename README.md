@@ -96,4 +96,4 @@ Pillow、python-docx、reportlab、pypdf、requests，以及自行放入 `vendor
 
 ## 许可
 
-[MIT](LICENSE)
+[MITNC-1.1](LICENSE)（MIT + No Capture，非 OSI 开源）
